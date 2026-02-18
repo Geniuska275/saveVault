@@ -9,7 +9,7 @@ interface IERC20 {
 contract SavingsVault {
     mapping(address => uint256) private ethBalances;
 
-    // Token balances: user => token => amount
+  
     mapping(address => mapping(address => uint256)) private tokenBalances;
 
 
@@ -28,12 +28,12 @@ contract SavingsVault {
         emit EtherDeposited(msg.sender, msg.value);
     }
 
-    // Check Ether balance
+ 
     function getEtherBalance(address user) external view returns (uint256) {
         return ethBalances[user];
     }
 
-    // Withdraw Ether
+
     function withdrawEther(uint256 amount) external {
         require(ethBalances[msg.sender] >= amount, "Insufficient Ether balance");
 
@@ -61,12 +61,12 @@ contract SavingsVault {
         emit TokenDeposited(msg.sender, tokenAddress, amount);
     }
 
-    // Check ERC20 balance
+   
     function getTokenBalance(address user, address tokenAddress) external view returns (uint256) {
         return tokenBalances[user][tokenAddress];
     }
 
-    // Withdraw ERC20 token
+    
     function withdrawToken(address tokenAddress, uint256 amount) external {
         require(
             tokenBalances[msg.sender][tokenAddress] >= amount,
